@@ -1,5 +1,15 @@
 // 全局变量
-let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["fantuan","lzi","qiqi"]'); // 默认选中资源
+// 修复：剔除已失效的内置源（fantuan/qiqi），保留自定义源
+(function(){
+    try {
+        var arr = JSON.parse(localStorage.getItem('selectedAPIs') || '[]');
+        var invalid = ['fantuan','qiqi','tyyszy','dyttzy','ruyi','jinyingm3u8','jinyingyun'];
+        var valid = arr.filter(function(x){ return invalid.indexOf(x) === -1; });
+        if (valid.length === 0) valid = ['lzi','bfzy'];
+        localStorage.setItem('selectedAPIs', JSON.stringify(valid));
+    } catch(e) {}
+})();
+let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["lzi","bfzy"]'); // 默认选中资源
 let customAPIs = JSON.parse(localStorage.getItem('customAPIs') || '[]'); // 存储自定义API列表
 
 // 添加当前播放的集数索引
@@ -28,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 设置默认API选择（如果是第一次加载）
     if (!localStorage.getItem('hasInitializedDefaults')) {
         // 默认选中资源
-        selectedAPIs = ["fantuan", "lzi", "qiqi"];
+        selectedAPIs = ["lzi", "bfzy"];
         localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
 
         // 默认选中过滤开关
